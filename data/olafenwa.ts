@@ -1,5 +1,6 @@
 export interface ProjectImage {
   src: string;
+  alt?: string;
   width: number;
   height: number;
 }
@@ -73,6 +74,76 @@ export const portfolio: PortfolioData = {
   ],
 
   projects: [
+    {
+      slug: "exitguard",
+      title: "ExitGuard",
+      description:
+        "A dashboard for Solana perpetual futures. Traders can review positions across GMTrade, Phoenix Trade, and Solflare Perps, spot gaps in stop-loss coverage, and find orders left open after a trade closes.",
+      tags: ["React", "TypeScript", "Node.js", "Solana"],
+      year: "2026",
+      url: "https://exitguard.vercel.app/",
+      repo: "https://github.com/lightd9/exitguard",
+      images: [
+        {
+          src: "/projects/exitguard-home.png",
+          alt: "ExitGuard home page with the three supported trading platforms",
+          width: 1366,
+          height: 720,
+        },
+        {
+          src: "/projects/exitguard-positions.png",
+          alt: "Demo positions showing stop-loss coverage and linked orders for a SOL long",
+          width: 1536,
+          height: 810,
+        },
+        {
+          src: "/projects/exitguard-review.png",
+          alt: "Exit review showing the position to close and two orders to cancel after the close",
+          width: 1536,
+          height: 810,
+        },
+      ],
+      details: [
+        "Combined on-chain GMTrade data with Phoenix account snapshots without counting positions shared by Phoenix and Solflare twice.",
+        "Built a GMTrade exit flow that verifies the position has closed before asking the trader to cancel any remaining take-profit and stop-loss orders.",
+        "Added a wallet-free demo where traders can interrupt cleanup, resume it, and inspect the final exit receipt.",
+      ],
+    },
+    {
+      slug: "agent-cfo",
+      title: "Agent CFO",
+      description:
+        "A treasury agent that sells NVIDIA research briefs to other agents for test USDC on Base Sepolia. It sets aside operating cash, repays debt, and buys simulated stock to use as collateral.",
+      tags: ["Next.js", "TypeScript", "Solidity", "x402", "Base Sepolia"],
+      year: "2026",
+      url: "https://agent-cfo-six.vercel.app/",
+      repo: "https://github.com/lightd9/agent-cfo",
+      images: [
+        {
+          src: "/projects/agent-cfo-home.png",
+          alt: "Agent CFO home page introducing the treasury allocation policy",
+          width: 1536,
+          height: 864,
+        },
+        {
+          src: "/projects/agent-cfo-brief.png",
+          alt: "NVIDIA research brief preview with a price of 5 test USDC on Base Sepolia",
+          width: 1536,
+          height: 864,
+        },
+        {
+          src: "/projects/agent-cfo-earnings.png",
+          alt: "Treasury dashboard showing a confirmed payment and its split across reserves, debt, and test stock",
+          width: 1536,
+          height: 864,
+        },
+      ],
+      details: [
+        "Integrated x402 payments so a buyer can verify the exact report it purchased and recover it after an interruption without paying twice.",
+        "Built a worker that reserves 50% of each sale, allocates up to 30% to debt repayment, and puts the rest toward test stock.",
+        "Enforced a 40% loan-to-value ceiling in the treasury vault. Borrowing requires operator approval and pauses when collateral prices are stale.",
+      ],
+    },
     {
       slug: "atlas",
       title: "Atlas Learning ",

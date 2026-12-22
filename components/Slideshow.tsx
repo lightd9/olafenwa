@@ -118,7 +118,7 @@ export function Slideshow({ images, alt }: SlideshowProps) {
           >
             <Image
               src={image.src}
-              alt={`${alt} screenshot ${i + 1}`}
+              alt={image.alt ?? `${alt} screenshot ${i + 1}`}
               width={image.width}
               height={image.height}
               className="h-auto w-full"
