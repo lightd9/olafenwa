@@ -4,14 +4,13 @@ import type { PortfolioData } from "@/data/olafenwa";
 interface HeroProps {
   data: Pick<
     PortfolioData,
-    "name" | "role" | "bio" | "availableForWork" | "social"
+    "name" | "headline" | "bio" | "availableForWork" | "social"
   >;
-  workHref: string;
 }
 
-export function Hero({ data, workHref }: HeroProps) {
+export function Hero({ data }: HeroProps) {
   return (
-    <section id="top" className="pb-24 pt-36">
+    <section id="top" className="pb-16 pt-28 sm:pb-20 sm:pt-32">
       {data.availableForWork && (
         <Badge className="mb-7">
           <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
@@ -24,23 +23,23 @@ export function Hero({ data, workHref }: HeroProps) {
       <h1 className="mb-6 text-[clamp(36px,6vw,52px)] font-light leading-[1.1] tracking-tight text-[var(--color-ink)]">
         {data.name}
         <br />
-        <span className="text-[var(--color-muted)]">{data.role}</span>
+        <span className="text-[var(--color-muted)]">{data.headline}</span>
       </h1>
 
-      <p className="max-w-[480px] text-[16px] font-light leading-relaxed text-[var(--color-muted)]">
+      <p className="max-w-[480px] text-[17px] leading-relaxed text-[var(--color-muted)]">
         {data.bio}
       </p>
 
       <div className="mt-9 flex flex-wrap items-center gap-3">
         <a
-          href={workHref}
-          className="rounded-full bg-[var(--color-accent)] px-5 py-2.5 font-mono text-[13px] text-white transition-opacity duration-200 hover:opacity-90"
+          href="#work"
+          className="rounded-full bg-[var(--color-accent)] px-5 py-3 font-mono text-[13px] text-white transition-opacity duration-200 hover:opacity-90"
         >
           View Work
         </a>
         <a
           href="#contact"
-          className="rounded-full border border-[var(--color-line)] bg-[var(--color-card)] px-5 py-2.5 font-mono text-[13px] text-[var(--color-ink)] transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+          className="rounded-full border border-[var(--color-line)] bg-[var(--color-card)] px-5 py-3 font-mono text-[13px] text-[var(--color-ink)] transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
         >
           Get in Touch
         </a>
@@ -51,13 +50,9 @@ export function Hero({ data, workHref }: HeroProps) {
           <a
             key={link.label}
             href={link.url}
-            target={link.url.startsWith("http") ? "_blank" : undefined}
+            target="_blank"
             rel="noopener noreferrer"
-            aria-label={
-              link.url.startsWith("http")
-                ? `${link.label} (opens in new tab)`
-                : link.label
-            }
+            aria-label={`${link.label} (opens in new tab)`}
             className="border-b border-[var(--color-line)] pb-0.5 font-mono text-[13px] text-[var(--color-muted)] transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
           >
             {link.label}

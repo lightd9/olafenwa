@@ -1,6 +1,6 @@
 # olafenwa
 
-Personal portfolio site of **Hassan Olafenwa** — software developer focused on robust systems and thoughtful interfaces.
+Personal portfolio of **Hassan Olafenwa**, Full-Stack Software Engineer.
 
 ## Stack
 
@@ -32,10 +32,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 All site content (projects, experience, skills, links) lives in [`data/olafenwa.ts`](data/olafenwa.ts).
 
-- Add a `public/resume.pdf` to activate the resume link.
-- Each project needs a `slug` — it becomes the case-study URL at `/work/<slug>`.
-- To add a project screenshot, set `image: "/projects/<name>.png"` and drop the file in `public/projects/`.
-- Optional `details: string[]` renders a "Highlights" list on the case-study page.
+- Replace `public/resume.pdf` to update the public resume.
+- Each project needs a unique `slug` for its case study at `/work/<slug>`. Set `hidden: true` to exclude a project from the site, navigation, previews and sitemap.
+- Set `featured: true` and provide `images` for a homepage feature. The first screenshot is the cover. Other projects appear in the compact list.
+- Store screenshots in `public/projects/` and include `src`, `alt`, `width` and `height` for each image. Check screenshots for private data before publishing.
+- Use `details` for case-study highlights: describe the problem, the engineering choice and what it changed.
 
 ## Deployment
 

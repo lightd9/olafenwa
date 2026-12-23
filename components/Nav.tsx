@@ -3,19 +3,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { SECTIONS, useActiveSection } from "@/lib/useActiveSection";
+import { LABELS, SECTIONS, useActiveSection } from "@/lib/useActiveSection";
 
 interface NavProps {
   name: string;
   hashPrefix?: string;
 }
-
-const LABELS: Record<string, string> = {
-  work: "Work",
-  experience: "Experience",
-  skills: "Stack",
-  contact: "Contact",
-};
 
 export function Nav({ name, hashPrefix = "" }: NavProps) {
   const { active, scrolled } = useActiveSection();
@@ -33,6 +26,7 @@ export function Nav({ name, hashPrefix = "" }: NavProps) {
       >
         <div className="mx-auto flex h-14 max-w-[760px] items-center justify-between px-7">
           <a
+            onClick={() => setOpen(false)}
             href={hashPrefix ? `${hashPrefix}#top` : "#top"}
             className="font-mono text-[13px] text-[var(--color-ink)]"
             aria-label="Back to top"
@@ -44,7 +38,7 @@ export function Nav({ name, hashPrefix = "" }: NavProps) {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="relative flex h-8 w-8 flex-col items-center justify-center gap-[5px]"
+            className="relative flex h-11 w-11 flex-col items-center justify-center gap-[5px]"
           >
             <motion.span
               animate={open ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }}
@@ -72,7 +66,7 @@ export function Nav({ name, hashPrefix = "" }: NavProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-[var(--color-nav)] pt-14 lg:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-[var(--color-nav)] pt-14 lg:hidden"
           >
             <nav
               aria-label="Sections"

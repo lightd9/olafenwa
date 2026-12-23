@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { portfolio } from "@/data/olafenwa";
 
-export const alt = `${portfolio.name} — ${portfolio.role}`;
+export const alt = `${portfolio.name} | ${portfolio.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -51,13 +51,13 @@ export default function OpengraphImage() {
       <div style={{ fontSize: 88, fontWeight: 500, lineHeight: 1.05 }}>
         {portfolio.name}
       </div>
-      <div style={{ fontSize: 48, color: "#888880", marginTop: 16 }}>
+      <div style={{ fontSize: 48, color: "#62625d", marginTop: 16 }}>
         {portfolio.role}
       </div>
       <div
         style={{
           fontSize: 28,
-          color: "#888880",
+          color: "#62625d",
           marginTop: 48,
           maxWidth: 900,
         }}
@@ -71,7 +71,7 @@ export default function OpengraphImage() {
           bottom: 48,
           right: 100,
           fontSize: 24,
-          color: "#888880",
+          color: "#62625d",
           fontFamily: "monospace",
         }}
       >

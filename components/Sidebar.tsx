@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { SECTIONS, useActiveSection } from "@/lib/useActiveSection";
+import { LABELS, SECTIONS, useActiveSection } from "@/lib/useActiveSection";
 
 interface SidebarProject {
   slug: string;
@@ -11,6 +11,7 @@ interface SidebarProject {
 
 interface SidebarProps {
   name: string;
+  role: string;
   social: { label: string; url: string }[];
   availableForWork: boolean;
   hashPrefix?: string;
@@ -18,19 +19,13 @@ interface SidebarProps {
   currentSlug?: string;
 }
 
-const LABELS: Record<string, string> = {
-  work: "Work",
-  experience: "Experience",
-  skills: "Stack",
-  contact: "Contact",
-};
-
 const EASE = "cubic-bezier(0.34, 1.45, 0.64, 1)";
 const EXPANDED_W = 288;
 const COLLAPSED_W = 56;
 
 export function Sidebar({
   name,
+  role,
   social,
   availableForWork,
   hashPrefix = "",
@@ -87,6 +82,7 @@ export function Sidebar({
   );
 
   const contentProps = {
+    inert: collapsed,
     animate: {
       opacity: collapsed ? 0 : 1,
       x: collapsed ? -12 : 0,
@@ -110,20 +106,18 @@ export function Sidebar({
           </span>
         </div>
       )}
-      <div className="flex flex-row items-center gap-4">
-        {social
-          .filter((link) => link.label !== "Resume")
-          .map((link) => (
-            <a
-              key={link.label}
-              href={link.url}
-              target={link.url.startsWith("http") ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className="w-fit font-mono text-[12px] text-[var(--color-muted)] transition-colors duration-200 hover:text-[var(--color-accent)]"
-            >
-              {link.label} ↗
-            </a>
-          ))}
+      <div className="flex flex-row flex-wrap items-center gap-x-3 gap-y-2">
+        {social.map((link) => (
+          <a
+            key={link.label}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-fit font-mono text-[12px] text-[var(--color-muted)] transition-colors duration-200 hover:text-[var(--color-accent)]"
+          >
+            {link.label} ↗
+          </a>
+        ))}
       </div>
     </motion.div>
   );
@@ -152,6 +146,9 @@ export function Sidebar({
               >
                 {name.toLowerCase().replace("hassan", "")}
               </motion.a>
+              <p className="mt-1.5 text-[13px] text-[var(--color-muted)]">
+                {role}
+              </p>
 
               <nav aria-label="Sections" className="mt-5">
                 <ul className="flex flex-row flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -185,7 +182,7 @@ export function Sidebar({
 
             <nav
               aria-label="Works"
-              className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto overflow-x-hidden py-6"
+              className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto overflow-x-hidden py-6"
             >
               <ul className="flex flex-col gap-1">
                 {projects.map((project, i) => {
@@ -237,7 +234,7 @@ export function Sidebar({
       >
         <motion.div
           {...contentProps}
-          className="flex w-[288px] flex-1 flex-col justify-between px-8 py-9"
+          className="flex w-[288px] min-h-0 flex-1 flex-col justify-between gap-8 overflow-y-auto px-8 py-9"
         >
           <div>
             <motion.a
@@ -250,6 +247,9 @@ export function Sidebar({
             >
               {name.toLowerCase().replace("hassan", "")}
             </motion.a>
+            <p className="mt-1.5 text-[13px] text-[var(--color-muted)]">
+              {role}
+            </p>
           </div>
 
           <nav aria-label="Sections">

@@ -7,7 +7,7 @@
   --color-bg: #fbfaf8;
   --color-nav: #f7f6f3;
   --color-ink: #111110;
-  --color-muted: #888880;
+  --color-muted: #62625d;
   --color-accent: #2563eb;
   --color-line: #e8e7e3;
   --color-card: #ffffff;
@@ -18,7 +18,7 @@
     --color-bg: #fbfaf8;
     --color-nav: #f7f6f3;
     --color-ink: #111110;
-    --color-muted: #888880;
+    --color-muted: #62625d;
     --color-accent: #2563eb;
     --color-line: #e8e7e3;
     --color-card: #ffffff;
@@ -32,9 +32,17 @@
     color: var(--color-ink);
   }
 
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:enabled {
+    cursor: pointer;
   }
 
   ::selection {
@@ -57,7 +65,7 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }
 
@@ -66,8 +74,8 @@
     100deg,
     #111110 0%,
     #111110 42%,
-    #93c5fd 50%,
-    #cbd5e1 56%,
+    #2054bb 50%,
+    #365880 56%,
     #111110 64%,
     #111110 100%
   );

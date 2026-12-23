@@ -8,14 +8,14 @@ interface SectionHeaderProps {
 export function SectionHeader({ title, className }: SectionHeaderProps) {
   return (
     <div className={cn("mb-8 flex items-center gap-4", className)}>
-      <span
+      <h2
         className={cn(
-          "font-mono text-[11px] uppercase tracking-widest",
+          "font-mono text-[12px] uppercase tracking-widest",
           "text-[var(--color-muted)]",
         )}
       >
         {title}
-      </span>
+      </h2>
       <div className="h-px flex-1 bg-[var(--color-line)]" />
     </div>
   );

@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { portfolio } from "@/data/olafenwa";
 
@@ -12,8 +13,9 @@ export default async function Image({
 }) {
   const { slug } = await params;
   const project = portfolio.projects.find((p) => p.slug === slug);
-  const title = project?.title ?? portfolio.name;
-  const tags = project?.tags.join("  ·  ") ?? portfolio.role;
+  if (!project) notFound();
+  const title = project.title;
+  const tags = project.tags.join("  ·  ");
 
   return new ImageResponse(
     <div
@@ -52,8 +54,9 @@ export default async function Image({
       </div>
       <div
         style={{
-          fontSize: 28,
-          color: "#888880",
+          fontSize: 26,
+          maxWidth: 1000,
+          color: "#62625d",
           marginTop: 36,
         }}
       >
@@ -65,11 +68,11 @@ export default async function Image({
           bottom: 48,
           right: 100,
           fontSize: 24,
-          color: "#888880",
+          color: "#62625d",
           fontFamily: "monospace",
         }}
       >
-        olafenwa.vercel.app/work/{slug}
+        {`olafenwa.vercel.app/work/${slug}`}
       </div>
     </div>,
     { ...size },

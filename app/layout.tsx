@@ -16,20 +16,19 @@ const dmMono = DM_Mono({
 });
 
 const SITE_URL = "https://olafenwa.vercel.app";
-const TITLE = "Hassan Olafenwa — Software Developer";
-const DESCRIPTION =
-  "Portfolio of Hassan Olafenwa, software developer focused on robust systems and thoughtful interfaces. Selected work, experience, and contact.";
+const TITLE = `${portfolio.name} | ${portfolio.role}`;
+const DESCRIPTION = `${portfolio.name}, ${portfolio.role}. ${portfolio.bio} Explore my work in education, invoicing and financial software.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: "%s — Hassan Olafenwa",
+    template: "%s | Hassan Olafenwa",
   },
   description: DESCRIPTION,
   keywords: [
     "Hassan Olafenwa",
-    "software developer",
+    portfolio.role,
     "portfolio",
     "TypeScript",
     "React",
@@ -68,11 +67,11 @@ const personJsonLd = {
   name: portfolio.name,
   url: SITE_URL,
   email: `mailto:${portfolio.email}`,
-  jobTitle: "Software Developer",
+  jobTitle: portfolio.role,
   sameAs: portfolio.social
     .filter((s) => s.url.startsWith("http"))
     .map((s) => s.url),
-  knowsAbout: portfolio.skills,
+  knowsAbout: Object.values(portfolio.skills).flat(),
 };
 
 export default function RootLayout({

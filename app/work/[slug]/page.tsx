@@ -11,6 +11,8 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return portfolio.projects.map((project) => ({ slug: project.slug }));
 }
@@ -49,6 +51,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <Nav name={portfolio.name} hashPrefix="/" />
       <Sidebar
         name={portfolio.name}
+        role={portfolio.role}
         social={portfolio.social}
         availableForWork={portfolio.availableForWork}
         hashPrefix="/"
@@ -57,7 +60,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       />
       <div className="sidebar-pad">
         <main id="main" className="mx-auto max-w-[760px] px-7">
-          <article className="pb-24 pt-36">
+          <article className="pb-24 pt-24 sm:pt-32">
             <Reveal>
               <Link
                 href="/#work"
@@ -66,13 +69,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 ← All work
               </Link>
 
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div className="mt-9 flex flex-wrap items-baseline gap-3">
                 {project.year && (
                   <span className="font-mono text-[12px] text-[var(--color-muted)]">
                     {project.year}
                   </span>
                 )}
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-1 flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
                     <Tag key={tag} label={tag} />
                   ))}
@@ -83,12 +86,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {project.title}
               </h1>
 
-              <p className="mt-6 max-w-[560px] text-[16px] font-light leading-relaxed text-[var(--color-muted)]">
+              <p className="mt-6 max-w-[610px] text-[17px] leading-relaxed text-[var(--color-muted)]">
                 {project.description}
               </p>
 
               {(project.url ?? project.repo) && (
-                <div className="mt-7 flex gap-4">
+                <div className="mt-7 flex flex-wrap gap-3">
                   {project.url && (
                     <a
                       href={project.url}
@@ -107,7 +110,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       aria-label={`${project.title} repository (opens in new tab)`}
                       className="rounded-full border border-[var(--color-line)] bg-[var(--color-card)] px-5 py-2.5 font-mono text-[13px] text-[var(--color-ink)] transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                     >
-                      View Repo ↗
+                      {project.repoLabel ?? "View Repo"} ↗
                     </a>
                   )}
                 </div>
@@ -116,22 +119,22 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
             {project.images && project.images.length > 0 && (
               <Reveal className="mt-12">
-                <Slideshow images={project.images} alt={project.title} />
+                <Slideshow images={project.images} title={project.title} />
               </Reveal>
             )}
 
-            {project.details && project.details.length > 0 && (
+            {project.details.length > 0 && (
               <Reveal className="mt-12">
-                <h2 className="font-mono text-[11px] uppercase tracking-widest text-[var(--color-muted)]">
+                <h2 className="font-mono text-[12px] uppercase tracking-widest text-[var(--color-muted)]">
                   Highlights
                 </h2>
-                <ul className="mt-5 flex flex-col gap-3">
+                <ul className="mt-5 flex max-w-[64ch] flex-col gap-5">
                   {project.details.map((detail) => (
                     <li
                       key={detail}
-                      className="flex gap-3 text-[14px] leading-relaxed text-[var(--color-ink)]"
+                      className="flex gap-4 text-[16px] leading-relaxed text-[var(--color-ink)]"
                     >
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-accent)]" />
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
                       {detail}
                     </li>
                   ))}

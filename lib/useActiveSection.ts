@@ -2,9 +2,23 @@
 
 import { useEffect, useState } from "react";
 
-export const SECTIONS = ["work", "experience", "skills", "contact"] as const;
+export const SECTIONS = [
+  "work",
+  "services",
+  "experience",
+  "skills",
+  "contact",
+] as const;
 
 export type SectionId = (typeof SECTIONS)[number];
+
+export const LABELS: Record<SectionId, string> = {
+  work: "Work",
+  services: "What I Do",
+  experience: "Experience",
+  skills: "Stack",
+  contact: "Contact",
+};
 
 function isSectionId(value: string): value is SectionId {
   return (SECTIONS as readonly string[]).includes(value);
