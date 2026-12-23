@@ -69,6 +69,23 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .earlier-roles::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 240ms ease-out,
+      opacity 180ms ease,
+      content-visibility 240ms allow-discrete;
+  }
+
+  .earlier-roles[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
 .work-title {
   background-image: linear-gradient(
     100deg,

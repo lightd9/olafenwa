@@ -19,31 +19,52 @@ interface PagerProps {
 
 function Pager({ index, count, onSelect }: PagerProps) {
   return (
-    <div className="flex shrink-0 items-center justify-center gap-2 font-mono text-[13px]">
-      <button
-        type="button"
-        aria-label="Previous screenshot"
-        className="size-11 rounded-full text-xl hover:bg-current/10"
-        onClick={() => onSelect(index - 1)}
-      >
-        ←
-      </button>
-      <span
-        className="min-w-14 text-center"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {index + 1} / {count}
+    <>
+      {[-1, 1].map((direction) => (
+        <button
+          key={direction}
+          type="button"
+          aria-label={direction < 0 ? "Previous screenshot" : "Next screenshot"}
+          onClick={() => onSelect(index + direction)}
+          className={`absolute top-1/2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-ink)] text-white opacity-60 transition-opacity duration-200 before:absolute before:-inset-1.5 hover:opacity-100 focus-visible:opacity-100 ${direction < 0 ? "left-3" : "right-3"}`}
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d={direction < 0 ? "M10 3L5 8l5 5" : "M6 3l5 5-5 5"}
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      ))}
+      <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
+        {Array.from({ length: count }, (_, position) => (
+          <button
+            key={position}
+            type="button"
+            onClick={() => onSelect(position)}
+            aria-label={`Go to screenshot ${position + 1}`}
+            aria-current={position === index ? "true" : undefined}
+            className={`relative size-1.5 rounded-full shadow-sm shadow-black/40 transition-colors duration-200 before:absolute before:-inset-x-[3px] before:-inset-y-2 ${
+              position === index
+                ? "bg-[var(--color-accent)]"
+                : "bg-white/70 hover:bg-white"
+            }`}
+          />
+        ))}
+      </div>
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        Screenshot {index + 1} of {count}
       </span>
-      <button
-        type="button"
-        aria-label="Next screenshot"
-        className="size-11 rounded-full text-xl hover:bg-current/10"
-        onClick={() => onSelect(index + 1)}
-      >
-        →
-      </button>
-    </div>
+    </>
   );
 }
 
@@ -154,8 +175,8 @@ export function Slideshow({ images, title, preview = false }: SlideshowProps) {
             </svg>
           </span>
         </motion.button>
+        {!preview && pager}
       </div>
-      {!preview && <div className="mt-2">{pager}</div>}
 
       <dialog
         ref={dialog}
@@ -197,64 +218,65 @@ export function Slideshow({ images, title, preview = false }: SlideshowProps) {
               {zoomed ? "Fit to screen" : "Zoom in"}
             </button>
           </div>
-          <div
-            ref={viewport}
-            className="flex min-h-0 flex-1 overflow-auto overscroll-contain [container-type:size]"
-            onClick={(event) => {
-              if (event.target === event.currentTarget) dialog.current?.close();
-            }}
-          >
-            {open && (
-              <button
-                type="button"
-                aria-label={zoomed ? "Zoom out" : "Enlarge image further"}
-                onClick={(event) => {
-                  const bounds = event.currentTarget.getBoundingClientRect();
-                  zoomCenter.current =
-                    event.detail === 0
-                      ? { x: 0.5, y: 0.5 }
-                      : {
-                          x: (event.clientX - bounds.left) / bounds.width,
-                          y: (event.clientY - bounds.top) / bounds.height,
-                        };
-                  setZoomed(!zoomed);
-                }}
-                className={
-                  zoomed
-                    ? "m-auto shrink-0 enabled:cursor-zoom-out"
-                    : "m-auto max-h-full max-w-full enabled:cursor-zoom-in"
-                }
-                style={
-                  zoomed
-                    ? { width: `max(155%, ${current.width}px)` }
-                    : {
-                        aspectRatio: current.width / current.height,
-                        width: "100%",
-                        maxWidth: `calc(100cqh * ${current.width / current.height})`,
-                      }
-                }
-              >
-                <Image
-                  src={current.src}
-                  alt={current.alt}
-                  width={current.width}
-                  height={current.height}
-                  unoptimized
-                  draggable={false}
-                  className="h-auto w-full"
-                />
-              </button>
-            )}
-          </div>
-          <div className="flex flex-col items-center justify-center gap-x-6 sm:flex-row">
-            <p
-              className="max-w-[64ch] text-center text-[14px] leading-relaxed text-white/80 sm:text-left"
-              aria-live="polite"
+          <div className="relative flex min-h-0 flex-1">
+            <div
+              ref={viewport}
+              className="flex min-h-0 flex-1 overflow-auto overscroll-contain [container-type:size]"
+              onClick={(event) => {
+                if (event.target === event.currentTarget)
+                  dialog.current?.close();
+              }}
             >
-              {current.alt}
-            </p>
+              {open && (
+                <button
+                  type="button"
+                  aria-label={zoomed ? "Zoom out" : "Enlarge image further"}
+                  onClick={(event) => {
+                    const bounds = event.currentTarget.getBoundingClientRect();
+                    zoomCenter.current =
+                      event.detail === 0
+                        ? { x: 0.5, y: 0.5 }
+                        : {
+                            x: (event.clientX - bounds.left) / bounds.width,
+                            y: (event.clientY - bounds.top) / bounds.height,
+                          };
+                    setZoomed(!zoomed);
+                  }}
+                  className={
+                    zoomed
+                      ? "m-auto shrink-0 enabled:cursor-zoom-out"
+                      : "m-auto max-h-full max-w-full enabled:cursor-zoom-in"
+                  }
+                  style={
+                    zoomed
+                      ? { width: `max(155%, ${current.width}px)` }
+                      : {
+                          aspectRatio: current.width / current.height,
+                          width: "100%",
+                          maxWidth: `calc(100cqh * ${current.width / current.height})`,
+                        }
+                  }
+                >
+                  <Image
+                    src={current.src}
+                    alt={current.alt}
+                    width={current.width}
+                    height={current.height}
+                    unoptimized
+                    draggable={false}
+                    className="h-auto w-full"
+                  />
+                </button>
+              )}
+            </div>
             {pager}
           </div>
+          <p
+            className="mx-auto max-w-[64ch] text-center text-[14px] leading-relaxed text-white/80"
+            aria-live="polite"
+          >
+            {current.alt}
+          </p>
         </div>
       </dialog>
     </div>

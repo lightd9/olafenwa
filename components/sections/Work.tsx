@@ -11,7 +11,6 @@ export function Work({ projects }: WorkProps) {
   const featured = projects.filter(
     (project) => project.featured && project.images?.length,
   );
-  const others = projects.filter((project) => !featured.includes(project));
 
   return (
     <section id="work" className="mb-20 scroll-mt-20">
@@ -65,35 +64,6 @@ export function Work({ projects }: WorkProps) {
           </article>
         ))}
       </div>
-
-      {others.length > 0 && (
-        <div className="mt-12">
-          <SectionHeader title="Other Projects" className="mb-1" />
-          <ul className="divide-y divide-[var(--color-line)]">
-            {others.map((project) => (
-              <li key={project.slug}>
-                <Link
-                  href={`/work/${project.slug}`}
-                  className="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 py-5"
-                >
-                  <h3 className="text-[17px] font-medium tracking-tight group-hover:text-[var(--color-accent)]">
-                    {project.title}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-[var(--color-accent)] transition-transform group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                  <p className="col-span-full text-[15px] leading-relaxed text-[var(--color-muted)]">
-                    {project.description}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </section>
   );
 }

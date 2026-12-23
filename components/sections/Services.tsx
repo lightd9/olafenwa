@@ -49,7 +49,7 @@ export function Services() {
                     href={`/work/${example.slug}`}
                     className="inline-block py-2 font-mono text-[13px] text-[var(--color-accent)] hover:underline"
                   >
-                    {example.title} →
+                    {example.title}
                   </Link>
                 )}
               </div>

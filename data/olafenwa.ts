@@ -12,6 +12,7 @@ export interface Project {
   tags: string[];
   year?: string;
   url?: string;
+  urlLabel?: string;
   repo?: string;
   repoLabel?: string;
   images?: ProjectImage[];
@@ -25,7 +26,6 @@ export interface Experience {
   company: string;
   period: string;
   description?: string;
-  projectSlug?: string;
 }
 
 export interface SocialLink {
@@ -57,31 +57,32 @@ const projects: Project[] = [
     tags: ["React", "TypeScript", "Node.js", "Solana"],
     year: "2026",
     url: "https://exitguard.vercel.app/",
+    urlLabel: "Open ExitGuard",
     repo: "https://github.com/lightd9/exitguard",
     images: [
       {
-        src: "/projects/exitguard-positions.png",
-        alt: "Demo positions showing stop-loss coverage and linked orders for a SOL long",
-        width: 1536,
-        height: 810,
+        src: "/projects/exitguard-position-inspector.png",
+        alt: "Sample positions showing stop-loss coverage and linked orders for a SOL long",
+        width: 2644,
+        height: 1490,
       },
       {
-        src: "/projects/exitguard-review.png",
-        alt: "Exit review showing the position to close and two orders to cancel after the close",
-        width: 1536,
-        height: 810,
+        src: "/projects/exitguard-exit-steps.png",
+        alt: "Exit review for a sample SOL position and its two linked orders",
+        width: 1436,
+        height: 808,
       },
       {
-        src: "/projects/exitguard-home.png",
-        alt: "ExitGuard home page with the three supported trading platforms",
-        width: 1366,
-        height: 720,
+        src: "/projects/exitguard-landing.png",
+        alt: "ExitGuard home page introducing the Solana trading workspace",
+        width: 1808,
+        height: 1018,
       },
     ],
     details: [
       "Phoenix Trade and Solflare Perps can show the same position. I reconcile their account data before combining it with GMTrade positions so traders see their actual exposure.",
       "I split a GMTrade exit into two steps. ExitGuard confirms the position has closed before offering to cancel its remaining orders, so a failed close doesn’t remove the stop-loss.",
-      "I built a wallet-free demo where you can interrupt cleanup, resume it and check the final receipt to see which orders were cancelled.",
+      "I made order cleanup resumable so traders can finish an interrupted exit and check the receipt to see which orders were cancelled.",
     ],
   },
   {
@@ -343,7 +344,6 @@ export const portfolio: PortfolioData = {
       role: "Full Stack Developer",
       company: "Layer21",
       period: "Mar 2026 to present",
-      projectSlug: "layer-21",
       description:
         "I own the APIs that businesses use to generate invoices, track payments and report to the Nigeria Revenue Service. I deploy releases and trace production issues from the web or mobile client through the API to the database.",
     },

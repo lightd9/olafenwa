@@ -99,7 +99,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       rel="noopener noreferrer"
                       className="rounded-full bg-[var(--color-accent)] px-5 py-2.5 font-mono text-[13px] text-white transition-opacity duration-200 hover:opacity-90"
                     >
-                      Live Demo ↗
+                      {project.urlLabel ?? "Live Demo"} ↗
                     </a>
                   )}
                   {project.repo && (

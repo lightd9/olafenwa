@@ -34,7 +34,7 @@ All site content (projects, experience, skills, links) lives in [`data/olafenwa.
 
 - Replace `public/resume.pdf` to update the public resume.
 - Each project needs a unique `slug` for its case study at `/work/<slug>`. Set `hidden: true` to exclude a project from the site, navigation, previews and sitemap.
-- Set `featured: true` and provide `images` for a homepage feature. The first screenshot is the cover. Other projects appear in the compact list.
+- Set `featured: true` and provide `images` for a homepage feature. The first screenshot is the cover. Other visible projects remain accessible through the sidebar and case-study navigation.
 - Store screenshots in `public/projects/` and include `src`, `alt`, `width` and `height` for each image. Check screenshots for private data before publishing.
 - Use `details` for case-study highlights: describe the problem, the engineering choice and what it changed.
 
